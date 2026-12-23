@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yuan Chi Chung | 數學、程式設計家教與美國大學申請輔導</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            line: {
+              DEFAULT: '#06C755',
+              dark: '#05A848',
+            },
+            navy: {
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .hero-pattern {
+      background-image: radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.18) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+    .tab-active {
+      background-color: #0F172A;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 glass-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-navy-900 text-white font-bold text-sm flex items-center justify-center shadow-sm">YC</span>
+        <div class="leading-tight">
+          <div class="font-bold text-sm sm:text-base text-navy-900 tracking-tight">Yuan Chi Chung</div>
+          <div class="text-[11px] text-slate-500 hidden sm:block" data-i18n="navSubtitle">Math · CS · Admissions</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#services" class="hover:text-navy-900 transition-colors" data-i18n="navServices">Rates</a>
+        <a href="#experience" class="hover:text-navy-900 transition-colors" data-i18n="navExperience">Experience</a>
+        <a href="#credentials" class="hover:text-navy-900 transition-colors" data-i18n="navCredentials">Credentials</a>
+        <a href="#testimonials" class="hover:text-navy-900 transition-colors" data-i18n="navTestimonials">Reviews</a>
+        <a href="#contact" class="hover:text-navy-900 transition-colors" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Currency Toggle -->
+        <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-semibold" role="group" aria-label="Currency selector">
+          <button type="button" id="curr-twd" class="px-2 py-1 rounded-md transition-colors tab-active">TWD</button>
+          <button type="button" id="curr-usd" class="px-2 py-1 rounded-md text-slate-600 hover:text-navy-900 transition-colors">USD</button>
+        </div>
+
+        <!-- Language Toggle -->
+        <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-semibold" role="group" aria-label="Language selector">
+          <button type="button" id="lang-en" class="px-2 py-1 rounded-md transition-colors tab-active">EN</button>
+          <button type="button" id="lang-zh" class="px-2 py-1 rounded-md text-slate-600 hover:text-navy-900 transition-colors">繁中</button>
+        </div>
+
+        <!-- Primary LINE CTA (desktop) -->
+        <a href="https://line.me/ti/p/A2pAmEM5Ce" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-1.5 bg-line hover:bg-line-dark text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg shadow-sm transition-colors">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span data-i18n="navBook">Book on LINE</span>
+        </a>
+
+        <!-- Mobile menu toggle -->
+        <button type="button" id="mobile-menu-btn" aria-label="Open menu"
+                class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2">
+      <a href="#services" class="block py-2 text-sm font-medium text-slate-700 hover:text-navy-900 mobile-link" data-i18n="navServices">Rates</a>
+      <a href="#experience" class="block py-2 text-sm font-medium text-slate-700 hover:text-navy-900 mobile-link" data-i18n="navExperience">Experience</a>
+      <a href="#credentials" class="block py-2 text-sm font-medium text-slate-700 hover:text-navy-900 mobile-link" data-i18n="navCredentials">Credentials</a>
+      <a href="#testimonials" class="block py-2 text-sm font-medium text-slate-700 hover:text-navy-900 mobile-link" data-i18n="navTestimonials">Reviews</a>
+      <a href="#contact" class="block py-2 text-sm font-medium text-slate-700 hover:text-navy-900 mobile-link" data-i18n="navContact">Contact</a>
+      <a href="https://line.me/ti/p/A2pAmEM5Ce" target="_blank" rel="noopener noreferrer"
+         class="mt-2 w-full inline-flex items-center justify-center gap-2 bg-line hover:bg-line-dark text-white text-sm font-semibold px-4 py-2.5 rounded-lg">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span data-i18n="navBook">Book on LINE</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-white border-b border-slate-200 hero-pattern">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+              <span data-i18n="heroBadge">Bilingual English & Mandarin · 10+ Years Teaching</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy-900 tracking-tight leading-[1.15]" data-i18n="heroTitle">
+              Master Math, Computer Science &amp; College Admissions with a Lead Software Engineer.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl" data-i18n="heroSubtitle">
+              Clear, structured 1-on-1 tutoring from middle school through college level. Built on Boston University training, Oracle Java certification, and real-world engineering experience across AP Math, SAT/ACT, Python, Java, and Ivy League application mentoring.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="https://line.me/ti/p/A2pAmEM5Ce" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 bg-line hover:bg-line-dark text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition-all hover:shadow">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span data-i18n="heroCtaPrimary">Book Free Intro on LINE</span>
+              </a>
+              <a href="#services"
+                 class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-navy-900 font-semibold px-6 py-3 rounded-xl border border-slate-300 transition-colors">
+                <span data-i18n="heroCtaSecondary">View Starting Rates</span>
+                <i data-lucide="arrow-down" class="w-4 h-4"></i>
+              </a>
+            </div>
+
+            <!-- Key Metrics Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-slate-200/80">
+              <div>
+                <div class="text-2xl font-extrabold text-navy-900">10+</div>
+                <div class="text-xs text-slate-500 mt-0.5" data-i18n="statYears">Years Tutoring</div>
+              </div>
+              <div>
+                <div class="text-2xl font-extrabold text-navy-900">200+</div>
+                <div class="text-xs text-slate-500 mt-0.5" data-i18n="statSessions">Varsity Tutors Sessions</div>
+              </div>
+              <div>
+                <div class="text-2xl font-extrabold text-blue-600">15–35%</div>
+                <div class="text-xs text-slate-500 mt-0.5" data-i18n="statScores">Avg SAT/ACT Math Gain</div>
+              </div>
+              <div>
+                <div class="text-2xl font-extrabold text-navy-900">10+</div>
+                <div class="text-xs text-slate-500 mt-0.5" data-i18n="statApps">Ivy League Mentored</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Card (Clean Monogram Slot — Swap in Real Photo Anytime) -->
+          <div class="lg:col-span-5">
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+              <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-blue-500/20 blur-2xl pointer-events-none"></div>
+              <div class="relative z-10 space-y-6">
+                <div class="flex items-center gap-4">
+                  <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex flex-col items-center justify-center shrink-0 border border-white/20 shadow-inner">
+                    <span class="text-2xl font-extrabold tracking-tight">YC</span>
+                    <span class="text-[9px] uppercase tracking-wider text-blue-100 mt-0.5" data-i18n="photoLabel">Photo Slot</span>
+                  </div>
+                  <div>
+                    <h2 class="text-xl font-bold leading-tight">Yuan Chi Chung</h2>
+                    <p class="text-sm text-blue-300 font-medium mt-0.5" data-i18n="profileRole">Math &amp; CS Tutor · Lead Fullstack Engineer</p>
+                    <p class="text-xs text-slate-400 mt-1" data-i18n="profileLocation">Online Worldwide · Austin, TX &amp; Taichung</p>
+                  </div>
+                </div>
+
+                <div class="space-y-3 text-sm text-slate-200 border-t border-white/10 pt-5">
+                  <div class="flex items-start gap-3">
+                    <i data-lucide="graduation-cap" class="w-4 h-4 text-blue-400 mt-0.5 shrink-0"></i>
+                    <div>
+                      <span class="font-semibold text-white">Boston University</span>
+                      <span class="text-slate-300"> · B.S. Computer Engineering · GPA 3.6</span>
+                      <div class="text-xs text-slate-400" data-i18n="profileBuVerify">Official CeDiploma verification available on request</div>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <i data-lucide="award" class="w-4 h-4 text-blue-400 mt-0.5 shrink-0"></i>
+                    <span data-i18n="profileCert">Oracle Java Certified (OCA / OCP)</span>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <i data-lucide="briefcase" class="w-4 h-4 text-blue-400 mt-0.5 shrink-0"></i>
+                    <span data-i18n="profileWork">Former Lead Fullstack Engineer &amp; AT&amp;T Lab Researcher</span>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <i data-lucide="languages" class="w-4 h-4 text-blue-400 mt-0.5 shrink-0"></i>
+                    <span data-i18n="profileLang">Fluent in English &amp; Mandarin (中文)</span>
+                  </div>
+                </div>
+
+                <!-- Compact Verified Credly Badge Frame (Hero) -->
+                <div class="bg-white/10 border border-white/15 rounded-2xl p-3 flex items-center gap-3.5">
+                  <div class="w-[74px] h-[74px] rounded-xl overflow-hidden bg-white shrink-0 shadow-sm flex items-center justify-center relative">
+                    <iframe
+                      title="Credly Badge Preview"
+                      src="https://www.credly.com/embedded_badge/34470cb8-6d11-4a04-aa72-4abeee902aa3"
+                      width="150"
+                      height="270"
+                      frameborder="0"
+                      scrolling="no"
+                      loading="lazy"
+                      class="pointer-events-none origin-top-left"
+                      style="border:0; transform: scale(0.49); width: 150px; height: 270px; position: absolute; top: 0; left: 0;"></iframe>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                      <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                      <span data-i18n="heroCredlyTitle">Credly 認證徽章</span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 mt-0.5 leading-snug" data-i18n="heroCredlySub">可即時驗證之原廠數位證照</p>
+                    <div class="flex items-center gap-3 mt-1.5">
+                      <a href="#credentials" class="text-[11px] font-semibold text-blue-300 hover:text-white transition-colors" data-i18n="heroCredlyScroll">展開查看</a>
+                      <a href="https://www.credly.com/badges/34470cb8-6d11-4a04-aa72-4abeee902aa3" target="_blank" rel="noopener noreferrer"
+                         class="text-[11px] font-semibold text-emerald-300 hover:text-white inline-flex items-center gap-1 transition-colors">
+                        <span data-i18n="heroCredlyOpen">直接開啟</span>
+                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Starting Rates -->
+    <section id="services" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight" data-i18n="servicesHeading">Tutoring Services &amp; Starting Rates</h2>
+            <p class="text-slate-600 mt-2" data-i18n="servicesSub">Transparent hourly starting rates. Switch between TWD and USD in the top bar; custom multi-session and full-season packages quoted via LINE.</p>
+          </div>
+          <span class="text-xs font-medium text-slate-500 bg-slate-200/70 px-3 py-1.5 rounded-full self-start sm:self-auto" data-i18n="servicesBadge">1-on-1 Online · Flexible Scheduling</span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- CS Card -->
+          <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900" data-i18n="svcCsTitle">Computer Science &amp; Coding</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed" data-i18n="svcCsDesc">From first programming logic to university CS coursework, taught by a Lead Fullstack Engineer.</p>
+
+            <div class="mt-5 pb-5 border-b border-slate-100">
+              <span class="text-xs font-medium uppercase tracking-wider text-slate-500" data-i18n="startingFrom">Starting from</span>
+              <div class="flex items-baseline gap-1 mt-1">
+                <span class="text-3xl font-extrabold text-navy-900" id="price-cs">NT$1,400</span>
+                <span class="text-sm text-slate-500" data-i18n="perHour">/ hr</span>
+              </div>
+            </div>
+
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-700 flex-1">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i><span data-i18n="svcCs1">Python, Java (OCA/OCP), C++, SQL</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i><span data-i18n="svcCs2">HTML/CSS, JavaScript &amp; React projects</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i><span data-i18n="svcCs3">AP CSA, Data Structures &amp; Intro CS</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i><span data-i18n="svcCs4">Debugging, homework &amp; portfolio guidance</span></li>
+            </ul>
+
+            <button type="button" data-select-service="cs"
+                    class="select-svc-btn mt-6 w-full py-2.5 px-4 rounded-xl border border-slate-300 text-sm font-semibold text-navy-900 hover:bg-slate-50 transition-colors"
+                    data-i18n="btnEstimate">Estimate Package</button>
+          </article>
+
+          <!-- SAT Math Card (Featured) -->
+          <article class="bg-white rounded-2xl border-2 border-blue-600 p-6 sm:p-7 shadow-md flex flex-col relative">
+            <span class="absolute -top-3 right-6 bg-blue-600 text-white text-[11px] font-bold uppercase tracking-wide px-3 py-1 rounded-full" data-i18n="popularBadge">Most Popular</span>
+            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+              <i data-lucide="sigma" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900" data-i18n="svcMathTitle">SAT Math &amp; AP Calculus / Stats</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed" data-i18n="svcMathDesc">Structured test strategy and concept mastery for middle school, high school, and college math.</p>
+
+            <div class="mt-5 pb-5 border-b border-slate-100">
+              <span class="text-xs font-medium uppercase tracking-wider text-slate-500" data-i18n="startingFrom">Starting from</span>
+              <div class="flex items-baseline gap-1 mt-1">
+                <span class="text-3xl font-extrabold text-navy-900" id="price-math">NT$1,600</span>
+                <span class="text-sm text-slate-500" data-i18n="perHour">/ hr</span>
+              </div>
+            </div>
+
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-700 flex-1">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i><span data-i18n="svcMath1">SAT &amp; ACT Math (15–35% avg score jump)</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i><span data-i18n="svcMath2">AP Calculus AB/BC &amp; AP Statistics</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i><span data-i18n="svcMath3">Geometry, Algebra 3 &amp; school exams</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i><span data-i18n="svcMath4">Personalized study plan (1–2 grade gain)</span></li>
+            </ul>
+
+            <button type="button" data-select-service="math"
+                    class="select-svc-btn mt-6 w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-sm font-semibold text-white transition-colors"
+                    data-i18n="btnEstimate">Estimate Package</button>
+          </article>
+
+          <!-- Admissions Card -->
+          <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900" data-i18n="svcAppTitle">College Application Counseling</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed" data-i18n="svcAppDesc">1-on-1 university application mentoring with proven results, including Ivy League admissions.</p>
+
+            <div class="mt-5 pb-5 border-b border-slate-100">
+              <span class="text-xs font-medium uppercase tracking-wider text-slate-500" data-i18n="startingFrom">Starting from</span>
+              <div class="flex items-baseline gap-1 mt-1">
+                <span class="text-3xl font-extrabold text-navy-900" id="price-app">NT$2,500</span>
+                <span class="text-sm text-slate-500" data-i18n="perHour">/ hr</span>
+              </div>
+              <div class="text-xs text-slate-500 mt-1" data-i18n="svcAppNote">Custom essay &amp; full-season packages via LINE</div>
+            </div>
+
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-700 flex-1">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 mt-0.5 shrink-0"></i><span data-i18n="svcApp1">10+ students mentored (Ivy League admits)</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 mt-0.5 shrink-0"></i><span data-i18n="svcApp2">School list &amp; STEM/CS profile strategy</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 mt-0.5 shrink-0"></i><span data-i18n="svcApp3">Personal statement &amp; supplemental essays</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 mt-0.5 shrink-0"></i><span data-i18n="svcApp4">Mock interviews &amp; bilingual parent updates</span></li>
+            </ul>
+
+            <button type="button" data-select-service="app"
+                    class="select-svc-btn mt-6 w-full py-2.5 px-4 rounded-xl border border-slate-300 text-sm font-semibold text-navy-900 hover:bg-slate-50 transition-colors"
+                    data-i18n="btnEstimate">Estimate Package</button>
+          </article>
+        </div>
+
+        <!-- Interactive Rate Estimator & LINE Inquiry Builder -->
+        <div id="estimator" class="mt-10 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div>
+                <h3 class="text-lg font-bold text-navy-900" data-i18n="estTitle">Quick Session Estimator</h3>
+                <p class="text-sm text-slate-600 mt-1" data-i18n="estSub">Preview estimated tutoring costs based on starting rates and generate a ready-to-send LINE message.</p>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="est-service" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="estSubjectLabel">Service</label>
+                  <select id="est-service" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-navy-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="cs" data-i18n="svcCsTitle">Computer Science &amp; Coding</option>
+                    <option value="math" selected data-i18n="svcMathTitle">SAT Math &amp; AP Calculus / Stats</option>
+                    <option value="app" data-i18n="svcAppTitle">College Application Counseling</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="est-hours" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="estHoursLabel">Total Hours</label>
+                  <select id="est-hours" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-navy-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="1">1 hr</option>
+                    <option value="5">5 hrs</option>
+                    <option value="10" selected>10 hrs</option>
+                    <option value="20">20 hrs</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-quick-hours="1" class="quick-hr-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700">1 hr trial</button>
+                <button type="button" data-quick-hours="5" class="quick-hr-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700">5 hrs</button>
+                <button type="button" data-quick-hours="10" class="quick-hr-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-blue-200 bg-blue-50 text-blue-700">10 hrs</button>
+                <button type="button" data-quick-hours="20" class="quick-hr-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700">20 hrs</button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="text-sm font-medium text-slate-600" data-i18n="estTotalLabel">Estimated Starting Total</span>
+                <span class="text-2xl sm:text-3xl font-extrabold text-navy-900" id="est-total">NT$16,000</span>
+              </div>
+              <div class="text-xs text-slate-500" id="est-breakdown">10 hrs × NT$1,600/hr starting rate</div>
+              <p class="text-[11px] text-slate-500" data-i18n="estDisclaimer">Final rate depends on grade level, exam timeline, and custom materials. Confirm availability via LINE.</p>
+              <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <button type="button" id="copy-est-btn"
+                        class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs sm:text-sm font-semibold text-navy-900 transition-colors">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                  <span data-i18n="btnCopyMsg">Copy Inquiry</span>
+                </button>
+                <a href="https://line.me/ti/p/A2pAmEM5Ce" target="_blank" rel="noopener noreferrer"
+                   class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-line hover:bg-line-dark text-white text-xs sm:text-sm font-semibold transition-colors">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span data-i18n="btnOpenLine">Open LINE</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Research -->
+    <section id="experience" class="py-16 sm:py-20 bg-white border-y border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight" data-i18n="expHeading">Teaching &amp; Engineering Background</h2>
+          <p class="text-slate-600 mt-2" data-i18n="expSub">A rare mix of 10+ years in private tutoring and hands-on senior software engineering.</p>
+        </div>
+
+        <div class="flex gap-2 mb-8">
+          <button type="button" data-exp-filter="all" class="exp-filter-btn px-4 py-2 rounded-lg text-sm font-semibold tab-active transition-colors" data-i18n="filterAll">All</button>
+          <button type="button" data-exp-filter="teaching" class="exp-filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors" data-i18n="filterTeaching">Tutoring &amp; Admissions</button>
+          <button type="button" data-exp-filter="engineering" class="exp-filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors" data-i18n="filterEngineering">Engineering &amp; Research</button>
+        </div>
+
+        <div id="experience-list" class="grid md:grid-cols-2 gap-5">
+          <!-- Populated cleanly via JS so EN/繁中 stays in sync -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Credentials & Skills -->
+    <section id="credentials" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight" data-i18n="credHeading">Credentials &amp; Technical Stack</h2>
+          <p class="text-slate-600 mt-2" data-i18n="credSub">Verified university education, industry certifications, and full-stack programming expertise.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Education -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-navy-900">Boston University</h3>
+                <p class="text-xs text-slate-500">Boston, MA · Dec 2022</p>
+              </div>
+            </div>
+            <div class="text-sm text-slate-700 space-y-1.5">
+              <div class="font-semibold" data-i18n="credDegree">B.S. in Computer Engineering · GPA: 3.6</div>
+              <p class="text-xs text-slate-500" data-i18n="credCoursework">Coursework: Machine Learning, Computer Organization, Advanced Software Design, Data Structures.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <p class="text-xs text-slate-600" data-i18n="credVerifyNote">For privacy, full diploma scans are not posted publicly. Official BU CeDiploma verification is available upon request.</p>
+              <a href="https://www.bu.edu/reg/graduation/certified-electronic-diploma-ced/validate/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span data-i18n="credBuLink">BU Official Verification Portal</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Certifications & Portfolio -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-navy-900" data-i18n="credCertTitle">Certifications &amp; Code</h3>
+                <p class="text-xs text-slate-500" data-i18n="credCertSub">Industry &amp; teaching proof</p>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-700">
+              <li class="flex items-start gap-2">
+                <i data-lucide="badge-check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i>
+                <span data-i18n="credJava">Oracle Java Certified (OCA / OCP)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="badge-check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i>
+                <span data-i18n="credVarsity">200+ sessions via Varsity Tutors</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="badge-check" class="w-4 h-4 text-blue-600 mt-0.5 shrink-0"></i>
+                <span data-i18n="credAtt">AT&amp;T Lab 5G Research Project (2021–2022)</span>
+              </li>
+            </ul>
+            <div class="pt-3 border-t border-slate-100 space-y-3">
+              <div class="flex flex-col items-center bg-slate-50 border border-slate-200 rounded-2xl p-4 shadow-inner">
+                <div class="w-full flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-3">
+                  <span class="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                    <i data-lucide="shield-check" class="w-3 h-3"></i>
+                    <span data-i18n="credBadgePill">官方數位徽章</span>
+                  </span>
+                  <span>Credly</span>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-2 flex items-center justify-center overflow-hidden">
+                  <iframe
+                    title="Credly Verified Badge"
+                    src="https://www.credly.com/embedded_badge/34470cb8-6d11-4a04-aa72-4abeee902aa3"
+                    width="150"
+                    height="270"
+                    frameborder="0"
+                    scrolling="no"
+                    loading="lazy"
+                    class="rounded-lg bg-white"
+                    style="border:0;"></iframe>
+                </div>
+                <a href="https://www.credly.com/badges/34470cb8-6d11-4a04-aa72-4abeee902aa3" target="_blank" rel="noopener noreferrer"
+                   class="mt-3 w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors shadow-sm">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  <span data-i18n="credCredlyLink">前往 Credly 驗證徽章</span>
+                </a>
+                <p class="mt-2 text-[10px] text-slate-400 text-center" data-i18n="credIframeNote">若瀏覽器阻擋內嵌畫面，請直接點擊上方按鈕開啟驗證</p>
+              </div>
+              <a href="https://github.com/Charlieletscode" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-blue-600">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>github.com/Charlieletscode</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Technical Stack -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                <i data-lucide="terminal" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-navy-900" data-i18n="credStackTitle">Languages &amp; Tools</h3>
+                <p class="text-xs text-slate-500" data-i18n="credStackSub">From fundamentals to production</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Python</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Java</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">C++</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">C#</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">SQL</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">React</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">HTML/CSS</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Haskell</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">OCaml</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">MATLAB</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">R</span>
+              <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-medium">Git</span>
+              <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-medium">Firebase</span>
+              <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-medium">Azure</span>
+              <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-medium">Android Studio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials (Clean Placeholders — No Fake Quotes) -->
+    <section id="testimonials" class="py-16 sm:py-20 bg-white border-y border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight" data-i18n="testHeading">Student &amp; Parent Reviews</h2>
+            <p class="text-slate-600 mt-2" data-i18n="testSub">Add 3 short quotes from your Varsity Tutors, SAT Math, or Ivy League mentoring families here.</p>
+          </div>
+          <span class="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full self-start sm:self-auto" data-i18n="testBadge">Placeholder slots</span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-6 flex flex-col justify-between min-h-[170px]">
+            <p class="text-sm text-slate-500 italic" data-i18n="testSlot1">"Paste a real quote from a SAT/ACT Math or AP Calculus parent or student—mention score jump or grade improvement."</p>
+            <div class="mt-4 pt-3 border-t border-slate-200 text-xs font-semibold text-slate-600" data-i18n="testSlot1By">Student / Parent · SAT Math or AP Calc</div>
+          </div>
+          <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-6 flex flex-col justify-between min-h-[170px]">
+            <p class="text-sm text-slate-500 italic" data-i18n="testSlot2">"Paste a real quote from a college or high school Computer Science student (Python, Java, or AP CSA)."</p>
+            <div class="mt-4 pt-3 border-t border-slate-200 text-xs font-semibold text-slate-600" data-i18n="testSlot2By">Student · CS / Programming</div>
+          </div>
+          <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-6 flex flex-col justify-between min-h-[170px]">
+            <p class="text-sm text-slate-500 italic" data-i18n="testSlot3">"Paste a real quote from a family mentored for US university applications or Ivy League admissions."</p>
+            <div class="mt-4 pt-3 border-t border-slate-200 text-xs font-semibold text-slate-600" data-i18n="testSlot3By">Family · College Admissions</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Booking Section -->
+    <section id="contact" class="py-16 sm:py-20 bg-navy-900 text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Direct Channels -->
+          <div class="lg:col-span-6 space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="contactHeading">Book Your Free 15-Minute Intro</h2>
+            <p class="text-slate-300 leading-relaxed" data-i18n="contactSub">Fastest response is via LINE. Share the student's grade level, subject, and target exam date to find a time slot that works across Taiwan or US time zones.</p>
+
+            <a href="https://line.me/ti/p/A2pAmEM5Ce" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2.5 bg-line hover:bg-line-dark text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition-all hover:shadow-xl">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span data-i18n="contactLineBtn">Message &amp; Book on LINE</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+
+            <div class="grid sm:grid-cols-2 gap-4 pt-4 border-t border-white/10 text-sm">
+              <a href="mailto:ycc88@bu.edu" class="flex items-center gap-3 text-slate-300 hover:text-white transition-colors">
+                <i data-lucide="mail" class="w-4 h-4 text-blue-400 shrink-0"></i>
+                <span>ycc88@bu.edu</span>
+              </a>
+              <a href="tel:+16464838161" class="flex items-center gap-3 text-slate-300 hover:text-white transition-colors">
+                <i data-lucide="phone" class="w-4 h-4 text-blue-400 shrink-0"></i>
+                <span>(646) 483-8161</span>
+              </a>
+              <a href="https://github.com/Charlieletscode" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-slate-300 hover:text-white transition-colors sm:col-span-2">
+                <i data-lucide="github" class="w-4 h-4 text-blue-400 shrink-0"></i>
+                <span>github.com/Charlieletscode</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Ready-to-Send LINE Message Composer -->
+          <div class="lg:col-span-6 bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-7 space-y-4">
+            <h3 class="font-bold text-lg" data-i18n="msgBuilderTitle">Draft a Quick LINE Message</h3>
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="inq-name" class="block text-xs font-medium text-slate-300 mb-1" data-i18n="lblName">Student / Parent Name</label>
+                <input type="text" id="inq-name" placeholder="e.g. Alex Lin"
+                       class="w-full rounded-xl bg-slate-800/90 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label for="inq-level" class="block text-xs font-medium text-slate-300 mb-1" data-i18n="lblLevel">Grade / Level</label>
+                <input type="text" id="inq-level" placeholder="e.g. Grade 11 / College"
+                       class="w-full rounded-xl bg-slate-800/90 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+            </div>
+            <div>
+              <label for="inq-goal" class="block text-xs font-medium text-slate-300 mb-1" data-i18n="lblGoal">Goal or Target Exam</label>
+              <input type="text" id="inq-goal" placeholder="e.g. SAT Math 750+ in March / AP CSA"
+                     class="w-full rounded-xl bg-slate-800/90 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div class="bg-slate-950/60 border border-white/10 rounded-xl p-3.5 text-xs text-slate-200 whitespace-pre-line font-mono leading-relaxed" id="inq-preview"></div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button type="button" id="copy-inq-btn"
+                      class="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-navy-900 font-semibold py-2.5 px-4 rounded-xl text-sm transition-colors">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span data-i18n="btnCopyMsg">Copy Inquiry</span>
+              </button>
+              <a href="https://line.me/ti/p/A2pAmEM5Ce" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 inline-flex items-center justify-center gap-2 bg-line hover:bg-line-dark text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition-colors">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span data-i18n="btnOpenLine">Open LINE</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 text-xs py-6 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>© 2026 Yuan Chi Chung. <span data-i18n="footerTag">Private Math, Computer Science &amp; College Admissions Tutoring.</span></span>
+      <span data-i18n="footerBilingual">English · 繁體中文</span>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-navy-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-white/10 opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-line"></i>
+    <span id="toast-text">Copied to clipboard</span>
+  </div>
+
+  <script>
+    const RATES = {
+      TWD: { symbol: 'NT$', cs: 1400, math: 1600, app: 2500 },
+      USD: { symbol: 'US$', cs: 60, math: 75, app: 85 }
+    };
+
+    const TRANSLATIONS = {
+      en: {
+        navSubtitle: 'Math · CS · Admissions',
+        navServices: 'Rates',
+        navExperience: 'Experience',
+        navCredentials: 'Credentials',
+        navTestimonials: 'Reviews',
+        navContact: 'Contact',
+        navBook: 'Book on LINE',
+        heroBadge: 'Bilingual English & Mandarin · 10+ Years Teaching',
+        heroTitle: 'Master Math, Computer Science & College Admissions with a Lead Software Engineer.',
+        heroSubtitle: 'Clear, structured 1-on-1 tutoring from middle school through college level. Built on Boston University training, Oracle Java certification, and real-world engineering experience across AP Math, SAT/ACT, Python, Java, and Ivy League application mentoring.',
+        heroCtaPrimary: 'Book Free Intro on LINE',
+        heroCtaSecondary: 'View Starting Rates',
+        statYears: 'Years Tutoring',
+        statSessions: 'Varsity Tutors Sessions',
+        statScores: 'Avg SAT/ACT Math Gain',
+        statApps: 'Ivy League Mentored',
+        photoLabel: 'Photo Slot',
+        profileRole: 'Math & CS Tutor · Lead Fullstack Engineer',
+        profileLocation: 'Online Worldwide · Austin, TX & Taichung',
+        profileBuVerify: 'Official CeDiploma verification available on request',
+        profileCert: 'Oracle Java Certified (OCA / OCP)',
+        profileWork: 'Former Lead Fullstack Engineer & AT&T Lab Researcher',
+        profileLang: 'Fluent in English & Mandarin (中文)',
+        photoTip: 'Owner tip: replace the YC monogram above with a clear, smiling headshot before publishing for higher parent trust.',
+        servicesHeading: 'Tutoring Services & Starting Rates',
+        servicesSub: 'Transparent hourly starting rates. Switch between TWD and USD in the top bar; custom multi-session and full-season packages quoted via LINE.',
+        servicesBadge: '1-on-1 Online · Flexible Scheduling',
+        svcCsTitle: 'Computer Science & Coding',
+        svcCsDesc: 'From first programming logic to university CS coursework, taught by a Lead Fullstack Engineer.',
+        svcCs1: 'Python, Java (OCA/OCP), C++, SQL',
+        svcCs2: 'HTML/CSS, JavaScript & React projects',
+        svcCs3: 'AP CSA, Data Structures & Intro CS',
+        svcCs4: 'Debugging, homework & portfolio guidance',
+        popularBadge: 'Most Popular',
+        svcMathTitle: 'SAT Math & AP Calculus / Stats',
+        svcMathDesc: 'Structured test strategy and concept mastery for middle school, high school, and college math.',
+        svcMath1: 'SAT & ACT Math (15–35% avg score jump)',
+        svcMath2: 'AP Calculus AB/BC & AP Statistics',
+        svcMath3: 'Geometry, Algebra 3 & school exams',
+        svcMath4: 'Personalized study plan (1–2 grade gain)',
+        svcAppTitle: 'College Application Counseling',
+        svcAppDesc: '1-on-1 university application mentoring with proven results, including Ivy League admissions.',
+        svcAppNote: 'Custom essay & full-season packages via LINE',
+        svcApp1: '10+ students mentored (Ivy League admits)',
+        svcApp2: 'School list & STEM/CS profile strategy',
+        svcApp3: 'Personal statement & supplemental essays',
+        svcApp4: 'Mock interviews & bilingual parent updates',
+        startingFrom: 'Starting from',
+        perHour: '/ hr',
+        btnEstimate: 'Estimate Package',
+        estTitle: 'Quick Session Estimator',
+        estSub: 'Preview estimated tutoring costs based on starting rates and generate a ready-to-send LINE message.',
+        estSubjectLabel: 'Service',
+        estHoursLabel: 'Total Hours',
+        estTotalLabel: 'Estimated Starting Total',
+        estDisclaimer: 'Final rate depends on grade level, exam timeline, and custom materials. Confirm availability via LINE.',
+        btnCopyMsg: 'Copy Inquiry',
+        btnOpenLine: 'Open LINE',
+        expHeading: 'Teaching & Engineering Background',
+        expSub: 'A rare mix of 10+ years in private tutoring and hands-on senior software engineering.',
+        filterAll: 'All',
+        filterTeaching: 'Tutoring & Admissions',
+        filterEngineering: 'Engineering & Research',
+        credHeading: 'Credentials & Technical Stack',
+        credSub: 'Verified university education, industry certifications, and full-stack programming expertise.',
+        credDegree: 'B.S. in Computer Engineering (College of Engineering) · GPA: 3.6',
+        credCoursework: 'Coursework: Machine Learning, Computer Organization, Advanced Software Design, Data Structures.',
+        credVerifyNote: 'For privacy, full diploma scans are not posted publicly. Official BU CeDiploma verification is available upon request.',
+        credBuLink: 'BU Official Verification Portal',
+        credCertTitle: 'Certifications & Code',
+        credCertSub: 'Industry & teaching proof',
+        credJava: 'Oracle Java Certified (OCA / OCP)',
+        heroCredlyTitle: 'Verified Credly Badge',
+        heroCredlySub: 'Official digital credential ready to verify',
+        heroCredlyScroll: 'View below',
+        heroCredlyOpen: 'Open Credly',
+        credBadgePill: 'Verified Digital Badge',
+        credIframeNote: 'If your browser blocks embeds, use the button above to verify directly.',
+        credCredlyLink: 'Verify Badge on Credly',
+        credVarsity: '200+ sessions via Varsity Tutors',
+        credAtt: 'AT&T Lab 5G Research Project (2021–2022)',
+        credStackTitle: 'Languages & Tools',
+        credStackSub: 'From fundamentals to production',
+        testHeading: 'Student & Parent Reviews',
+        testSub: 'Add 3 short quotes from your Varsity Tutors, SAT Math, or Ivy League mentoring families here.',
+        testBadge: 'Placeholder slots',
+        testSlot1: '"Paste a real quote from a SAT/ACT Math or AP Calculus parent or student—mention score jump or grade improvement."',
+        testSlot1By: 'Student / Parent · SAT Math or AP Calc',
+        testSlot2: '"Paste a real quote from a college or high school Computer Science student (Python, Java, or AP CSA)."',
+        testSlot2By: 'Student · CS / Programming',
+        testSlot3: '"Paste a real quote from a family mentored for US university applications or Ivy League admissions."',
+        testSlot3By: 'Family · College Admissions',
+        contactHeading: 'Book Your Free 15-Minute Intro',
+        contactSub: 'Fastest response is via LINE. Share the student\'s grade level, subject, and target exam date to find a time slot that works across Taiwan or US time zones.',
+        contactLineBtn: 'Message & Book on LINE',
+        msgBuilderTitle: 'Draft a Quick LINE Message',
+        lblName: 'Student / Parent Name',
+        lblLevel: 'Grade / Level',
+        lblGoal: 'Goal or Target Exam',
+        footerTag: 'Private Math, Computer Science & College Admissions Tutoring.',
+        footerBilingual: 'English · 繁體中文',
+        toastCopied: 'Inquiry copied! Paste it into LINE.'
+      },
+      zh: {
+        navSubtitle: '數學 · 資訊 · 留學申請',
+        navServices: '課程收費',
+        navExperience: '教學經歷',
+        navCredentials: '學歷證照',
+        navTestimonials: '家長評價',
+        navContact: '預約諮詢',
+        navBook: 'LINE 預約',
+        heroBadge: '中英雙語授課 · 10 年以上教學經驗',
+        heroTitle: '由資深全端工程師親授，搞定數學、程式設計與名校申請。',
+        heroSubtitle: '從國中、高中到大學階段的一對一客製化指導。結合波士頓大學（BU）資訊訓練、Oracle Java 原廠認證與業界主管經歷，專精 AP 數學、SAT/ACT、Python、Java 與常春藤申請輔導。',
+        heroCtaPrimary: '透過 LINE 預約免費 15 分鐘諮詢',
+        heroCtaSecondary: '查看起價方案',
+        statYears: '年教學經驗',
+        statSessions: '堂 Varsity Tutors 線上課程',
+        statScores: 'SAT/ACT 數學平均進步',
+        statApps: '位以上常春藤申請輔導',
+        photoLabel: '照片位置',
+        profileRole: '數學與程式家教 · 資深全端工程師',
+        profileLocation: '全球線上授課 · 德州奧斯汀 / 台中',
+        profileBuVerify: '可提供波士頓大學官方 CeDiploma 驗證',
+        profileCert: 'Oracle Java 原廠認證 (OCA / OCP)',
+        profileWork: '前全端開發主管 & AT&T Lab 研究員',
+        profileLang: '中英文流利雙語授課',
+        photoTip: '版主提示：上線前建議將上方 YC 頭像換成清晰微笑的形象照，能大幅提升家長信任感。',
+        servicesHeading: '課程服務與參考起價',
+        servicesSub: '透明的每小時起價，可於右上角切換 TWD / USD。多堂套課與整季申請專案歡迎透過 LINE 洽詢報價。',
+        servicesBadge: '一對一線上 · 彈性時段',
+        svcCsTitle: '電腦科學與程式設計',
+        svcCsDesc: '由前全端開發主管帶你從零基礎邏輯到大學程式課程與實戰專案。',
+        svcCs1: 'Python、Java (OCA/OCP)、C++、SQL',
+        svcCs2: 'HTML/CSS、JavaScript 與 React 實作',
+        svcCs3: 'AP CSA、資料結構與大學資訊導論',
+        svcCs4: '作業除錯、專題作品集與觀念強化',
+        popularBadge: '最多人預約',
+        svcMathTitle: 'SAT 數學與 AP 微積分 / 統計',
+        svcMathDesc: '系統化解題策略與觀念拆解，適用國高中國際學校與大學數學。',
+        svcMath1: 'SAT / ACT 數學（平均進步 15–35%）',
+        svcMath2: 'AP Calculus AB/BC 與 AP Statistics',
+        svcMath3: '幾何、代數與校內段考強化',
+        svcMath4: '客製化進度規劃（提升 1–2 個等第）',
+        svcAppTitle: '美國大學申請顧問輔導',
+        svcAppDesc: '一對一留學申請與履歷策略陪跑，具常春藤名校錄取輔導實績。',
+        svcAppNote: '文書精修與整季申請方案請透過 LINE 洽詢',
+        svcApp1: '輔導超過 10 位學生（含常春藤錄取）',
+        svcApp2: '選校名單與 STEM / CS 背景強化',
+        svcApp3: '自傳、申請動機與補充短文指導',
+        svcApp4: '模擬面試與雙語家長進度回報',
+        startingFrom: '起價',
+        perHour: '/ 小時',
+        btnEstimate: '試算費用',
+        estTitle: '快速課程試算',
+        estSub: '依參考起價預估總時數費用，並一鍵複製訊息貼到 LINE 預約。',
+        estSubjectLabel: '選擇課程',
+        estHoursLabel: '預計總時數',
+        estTotalLabel: '預估起價總額',
+        estDisclaimer: '實際費用將依學生年級、考試時程與教材需求微調，歡迎透過 LINE 確認時段。',
+        btnCopyMsg: '複製預約訊息',
+        btnOpenLine: '前往 LINE',
+        expHeading: '教學與工程背景',
+        expSub: '結合超過 10 年的國際家教經驗與實戰軟體工程主管資歷。',
+        filterAll: '全部',
+        filterTeaching: '教學與申請顧問',
+        filterEngineering: '軟體工程與研究',
+        credHeading: '學歷證照與技術棧',
+        credSub: '可驗證之大學學位、原廠認證與全端開發能力。',
+        credDegree: '波士頓大學工學院 電腦工程學士 · GPA: 3.6',
+        credCoursework: '核心課程：機器學習、計算機組織、進階軟體設計、資料結構。',
+        credVerifyNote: '為保護個資，網頁不公開完整畢業證書掃描檔；如有需要可提供 BU 官方 CeDiploma 驗證。',
+        credBuLink: 'BU 官方學位驗證頁面',
+        credCertTitle: '專業認證與程式作品',
+        credCertSub: '業界與教學實績證明',
+        credJava: 'Oracle Java 原廠認證 (OCA / OCP)',
+        heroCredlyTitle: 'Credly 官方認證徽章',
+        heroCredlySub: '可即時驗證之原廠數位證照',
+        heroCredlyScroll: '展開查看',
+        heroCredlyOpen: '直接開啟',
+        credBadgePill: '官方數位徽章',
+        credIframeNote: '若瀏覽器阻擋內嵌畫面，請直接點擊上方按鈕開啟驗證',
+        credCredlyLink: '前往 Credly 驗證徽章',
+        credVarsity: 'Varsity Tutors 超過 200 堂線上課程',
+        credAtt: 'AT&T Lab 5G 無人機網路研究 (2021–2022)',
+        credStackTitle: '程式語言與工具',
+        credStackSub: '從基礎邏輯到業界部署',
+        testHeading: '學生與家長評價',
+        testSub: '建議放入 3 則 Varsity Tutors、SAT 數學或常春藤申請輔導的真實回饋。',
+        testBadge: '預留欄位',
+        testSlot1: '「在此貼上 SAT/ACT 數學或 AP 微積分家長／學生的真實評價（可附上分數進步幅度）。」',
+        testSlot1By: '學生 / 家長 · SAT 數學 / AP 微積分',
+        testSlot2: '「在此貼上高中或大學程式設計學生（Python、Java、AP CSA）的真實評價。」',
+        testSlot2By: '學生 · 程式設計 / CS',
+        testSlot3: '「在此貼上留學申請或常春藤名校錄取輔導家庭的真實回饋。」',
+        testSlot3By: '家長 · 美國大學申請',
+        contactHeading: '預約免費 15 分鐘初步諮詢',
+        contactSub: '最快聯繫方式為 LINE。告訴我學生年級、科目與目標考試時間，一起安排台灣或美國時區都合適的上課時段。',
+        contactLineBtn: '加 LINE 預約洽詢',
+        msgBuilderTitle: '快速產生 LINE 預約訊息',
+        lblName: '學生或家長稱呼',
+        lblLevel: '目前年級 / 程度',
+        lblGoal: '目標科目或考試',
+        footerTag: '一對一數學、電腦科學與美國大學申請輔導。',
+        footerBilingual: 'English · 繁體中文',
+        toastCopied: '已複製訊息！請直接貼到 LINE 傳送。'
+      }
+    };
+
+    const EXPERIENCES = [
+      {
+        type: 'engineering',
+        period: 'Mar 2023 – Nov 2025',
+        org: 'Systems & Technology Guardian Fuel Tech',
+        role: { en: 'Lead Fullstack Engineer (Remote)', zh: '全端開發主管（遠端）' },
+        tag: { en: 'Engineering', zh: '工程主管' },
+        points: {
+          en: [
+            'Led 9+ full-stack projects, driving $1.5M revenue growth by improving ERP UX and performance.',
+            'Managed a team of 3 developers to ship a custom MRP module in 21 weeks.',
+            'Built Python + Playwright automation saving $10K/month in manual work across Costco, CircleK, Wawa, and 7-Eleven integrations.'
+          ],
+          zh: [
+            '主導 9+ 個全端專案，優化 ERP 系統體驗與效能並帶動 150 萬美元營收成長。',
+            '帶領 3 人開發團隊，於 21 週內交付客製化 MRP 模組。',
+            '運用 Python + Playwright 自動化流程，每月節省 1 萬美元人力成本並對接大型連鎖企業。'
+          ]
+        }
+      },
+      {
+        type: 'teaching',
+        period: 'Jul 2021 – Jan 2023',
+        org: 'Varsity Tutors',
+        role: { en: 'Mathematics & Computer Science Tutor', zh: '數學與電腦科學私人教師' },
+        tag: { en: 'Tutoring', zh: '線上家教' },
+        points: {
+          en: [
+            'Delivered 200+ online sessions for college students and adults in AP Calculus, Statistics, and Coding.',
+            'Improved student SAT/ACT Math scores by 25–35% on average.',
+            'Simplified Python, Java, and introductory CS concepts through structured explanations.'
+          ],
+          zh: [
+            '累積超過 200 堂線上課程，教授 AP 微積分、統計與程式設計。',
+            '協助學生在 SAT/ACT 數學成績平均進步 25–35%。',
+            '以結構化方式拆解 Python、Java 與大學資訊導論核心觀念。'
+          ]
+        }
+      },
+      {
+        type: 'engineering',
+        period: 'Aug 2021 – May 2022',
+        org: 'AT&T Lab · Boston, MA',
+        role: { en: '5G Aerial Network Modeling Researcher', zh: '5G 無人機網路建模研究員' },
+        tag: { en: 'Research', zh: '研究專案' },
+        points: {
+          en: [
+            'Designed an ML platform using KNN (3,000 datasets) to predict connection speeds from GPS coordinates.',
+            'Built a Spring Batch pipeline in Java and deployed an Android testing app (Java, Kotlin, JS) with Firebase.'
+          ],
+          zh: [
+            '使用 KNN（3,000 筆資料集）建立預測 GPS 座標連線速度的機器學習平台。',
+            '以 Java Spring Batch 建置批次處理，並開發 Android 測速 App 串接 Firebase。'
+          ]
+        }
+      },
+      {
+        type: 'teaching',
+        period: 'Jul 2019 – Dec 2021',
+        org: 'Bjnewblueocean · Taichung, Taiwan',
+        role: { en: 'Application Consultant & Tutor', zh: '留學申請顧問與家教' },
+        tag: { en: 'Admissions', zh: '留學輔導' },
+        points: {
+          en: [
+            'Mentored 10+ students on university applications, including successful admissions to Ivy League schools.',
+            'Taught AP Calculus, Statistics, and SAT/ACT Math with 15–30% average score improvements.'
+          ],
+          zh: [
+            '輔導超過 10 位學生申請美國大學，包含成功錄取常春藤名校。',
+            '教授 AP 微積分、統計與 SAT/ACT 數學，平均成績進步 15–30%。'
+          ]
+        }
+      },
+      {
+        type: 'engineering',
+        period: 'Jun 2020 – Sep 2020',
+        org: 'ISCOM Online International · Taichung',
+        role: { en: 'Software Engineering Summer Intern', zh: '軟體工程暑期實習生' },
+        tag: { en: 'Engineering', zh: '業界實習' },
+        points: {
+          en: [
+            'Built CNN facial-expression detection using PyTorch and connected feeds for Taipei Police Security.',
+            'Developed RESTful API microservices with Express and SQL alongside HTML/CSS/JS frontend views.'
+          ],
+          zh: [
+            '使用 PyTorch 開發 CNN 情緒辨識模型並串接臺北市警政監控系統。',
+            '以 Express 與 SQL 開發微服務 API，並實作 HTML/CSS/JS 前端介面。'
+          ]
+        }
+      },
+      {
+        type: 'teaching',
+        period: 'Jan 2016 – Dec 2018',
+        org: 'Pipeline Tutoring (Univ. of Washington)',
+        role: { en: 'K–12 Math Tutor & Consultant', zh: 'K–12 數學教師與顧問' },
+        tag: { en: 'Tutoring', zh: '高中家教' },
+        points: {
+          en: [
+            'Taught high school students at Franklin High School in Geometry, Algebra 3, AP Calculus, and Statistics.',
+            'Created personalized learning plans that lifted grades by 1–2 grade levels.'
+          ],
+          zh: [
+            '於 Franklin High School 指導幾何、代數 3、AP 微積分與統計。',
+            '量身規劃學習進度，協助學生成績提升 1–2 個等第。'
+          ]
+        }
+      }
+    ];
+
+    let state = {
+      lang: 'zh',
+      currency: 'TWD',
+      service: 'math',
+      hours: 10,
+      expFilter: 'all'
+    };
+
+    function formatMoney(amount, currency) {
+      const sym = RATES[currency].symbol;
+      return sym + amount.toLocaleString('en-US');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function copyText(text) {
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(TRANSLATIONS[state.lang].toastCopied);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(TRANSLATIONS[state.lang].toastCopied);
+        }).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function renderTranslations() {
+      const dict = TRANSLATIONS[state.lang];
+      document.documentElement.lang = state.lang === 'zh' ? 'zh-Hant' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    function renderPricesAndEstimator() {
+      const r = RATES[state.currency];
+      document.getElementById('price-cs').textContent = formatMoney(r.cs, state.currency);
+      document.getElementById('price-math').textContent = formatMoney(r.math, state.currency);
+      document.getElementById('price-app').textContent = formatMoney(r.app, state.currency);
+
+      const unit = r[state.service];
+      const total = unit * state.hours;
+      document.getElementById('est-total').textContent = formatMoney(total, state.currency);
+      const hrUnit = state.lang === 'zh' ? '小時' : (state.hours === 1 ? 'hr' : 'hrs');
+      const perHr = state.lang === 'zh' ? '/小時 起價' : '/hr starting rate';
+      document.getElementById('est-breakdown').textContent =
+        `${state.hours} ${hrUnit} × ${formatMoney(unit, state.currency)}${perHr}`;
+
+      document.querySelectorAll('.quick-hr-btn').forEach((btn) => {
+        const h = Number(btn.getAttribute('data-quick-hours'));
+        if (h === state.hours) {
+          btn.className = 'quick-hr-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-blue-200 bg-blue-50 text-blue-700';
+        } else {
+          btn.className = 'quick-hr-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700';
+        }
+      });
+
+      document.getElementById('curr-twd').className = state.currency === 'TWD'
+        ? 'px-2 py-1 rounded-md transition-colors tab-active'
+        : 'px-2 py-1 rounded-md text-slate-600 hover:text-navy-900 transition-colors';
+      document.getElementById('curr-usd').className = state.currency === 'USD'
+        ? 'px-2 py-1 rounded-md transition-colors tab-active'
+        : 'px-2 py-1 rounded-md text-slate-600 hover:text-navy-900 transition-colors';
+      document.getElementById('lang-en').className = state.lang === 'en'
+        ? 'px-2 py-1 rounded-md transition-colors tab-active'
+        : 'px-2 py-1 rounded-md text-slate-600 hover:text-navy-900 transition-colors';
+      document.getElementById('lang-zh').className = state.lang === 'zh'
+        ? 'px-2 py-1 rounded-md transition-colors tab-active'
+        : 'px-2 py-1 rounded-md text-slate-600 hover:text-navy-900 transition-colors';
+    }
+
+    function renderExperience() {
+      const container = document.getElementById('experience-list');
+      const items = EXPERIENCES.filter((e) => state.expFilter === 'all' || e.type === state.expFilter);
+      container.innerHTML = items.map((item) => {
+        const badgeClass = item.type === 'teaching'
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : 'bg-blue-50 text-blue-700 border-blue-200';
+        const bullets = item.points[state.lang].map((p) =>
+          `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-400 mt-1.5 shrink-0"></span><span>${p}</span></li>`
+        ).join('');
+        return `
+          <article class="bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-navy-900 leading-snug">${item.role[state.lang]}</h3>
+                <p class="text-sm text-slate-600 font-medium mt-0.5">${item.org}</p>
+              </div>
+              <span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${badgeClass}">${item.tag[state.lang]}</span>
+            </div>
+            <div class="text-xs font-medium text-slate-500">${item.period}</div>
+            <ul class="text-sm text-slate-700 space-y-1.5 leading-relaxed">${bullets}</ul>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.exp-filter-btn').forEach((btn) => {
+        const f = btn.getAttribute('data-exp-filter');
+        if (f === state.expFilter) {
+          btn.className = 'exp-filter-btn px-4 py-2 rounded-lg text-sm font-semibold tab-active transition-colors';
+        } else {
+          btn.className = 'exp-filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors';
+        }
+      });
+    }
+
+    function getServiceLabel(code) {
+      const dict = TRANSLATIONS[state.lang];
+      if (code === 'cs') return dict.svcCsTitle;
+      if (code === 'app') return dict.svcAppTitle;
+      return dict.svcMathTitle;
+    }
+
+    function buildInquiryMessage() {
+      const name = document.getElementById('inq-name').value.trim();
+      const level = document.getElementById('inq-level').value.trim();
+      const goal = document.getElementById('inq-goal').value.trim();
+      const svc = getServiceLabel(state.service);
+      const r = RATES[state.currency];
+      const est = formatMoney(r[state.service] * state.hours, state.currency);
+
+      if (state.lang === 'zh') {
+        return `您好 Yuan Chi，我想預約免費 15 分鐘諮詢！\n` +
+          `稱呼：${name || '（請填寫）'}\n` +
+          `年級/程度：${level || '（請填寫）'}\n` +
+          `想詢問課程：${svc}（預估 ${state.hours} 小時，起價約 ${est}）\n` +
+          `目標或考試：${goal || '（請填寫）'}`;
+      }
+      return `Hi Yuan Chi, I'd like to book a free 15-minute intro!\n` +
+        `Name: ${name || '(your name)'}\n` +
+        `Level: ${level || '(grade / level)'}\n` +
+        `Service: ${svc} (est. ${state.hours} hrs from ${est})\n` +
+        `Goal: ${goal || '(exam or goal)'}`;
+    }
+
+    function renderInquiryPreview() {
+      document.getElementById('inq-preview').textContent = buildInquiryMessage();
+    }
+
+    function renderAll() {
+      renderTranslations();
+      renderPricesAndEstimator();
+      renderExperience();
+      renderInquiryPreview();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // Event bindings
+    document.getElementById('curr-twd').addEventListener('click', () => { state.currency = 'TWD'; renderAll(); });
+    document.getElementById('curr-usd').addEventListener('click', () => { state.currency = 'USD'; renderAll(); });
+    document.getElementById('lang-en').addEventListener('click', () => { state.lang = 'en'; renderAll(); });
+    document.getElementById('lang-zh').addEventListener('click', () => { state.lang = 'zh'; renderAll(); });
+
+    document.getElementById('est-service').addEventListener('change', (e) => {
+      state.service = e.target.value;
+      renderPricesAndEstimator();
+      renderInquiryPreview();
+    });
+
+    document.getElementById('est-hours').addEventListener('change', (e) => {
+      state.hours = Number(e.target.value);
+      renderPricesAndEstimator();
+      renderInquiryPreview();
+    });
+
+    document.querySelectorAll('.quick-hr-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.hours = Number(btn.getAttribute('data-quick-hours'));
+        document.getElementById('est-hours').value = String(state.hours);
+        renderPricesAndEstimator();
+        renderInquiryPreview();
+      });
+    });
+
+    document.querySelectorAll('.select-svc-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.service = btn.getAttribute('data-select-service');
+        document.getElementById('est-service').value = state.service;
+        renderPricesAndEstimator();
+        renderInquiryPreview();
+        document.getElementById('estimator').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+
+    document.querySelectorAll('.exp-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.expFilter = btn.getAttribute('data-exp-filter');
+        renderExperience();
+      });
+    });
+
+    document.getElementById('copy-est-btn').addEventListener('click', () => copyText(buildInquiryMessage()));
+    document.getElementById('copy-inq-btn').addEventListener('click', () => copyText(buildInquiryMessage()));
+
+    ['inq-name', 'inq-level', 'inq-goal'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderInquiryPreview);
+    });
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
