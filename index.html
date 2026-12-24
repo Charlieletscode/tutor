@@ -131,15 +131,15 @@
             <!-- Preply-style outlined motif pill -->
             <div class="inline-flex items-center gap-2 border-2 border-preply-ink rounded-full px-4 py-1.5 text-sm font-black tracking-tight text-preply-ink">
               <i data-lucide="repeat-2" class="w-4 h-4 stroke-[2.5]"></i>
-              <span data-i18n="heroPill">進步，從好的 1 對 1 開始</span>
+              <span data-i18n="heroPill">基礎英文 × 商務面試實戰</span>
             </div>
 
             <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-black text-preply-ink tracking-tight leading-[1.12]" data-i18n="heroTitle">
-              把每一堂課，變成看得見的成績與實力進步。
+              練好基礎英文與商務面試，自信拿下理想職位。
             </h1>
 
             <p class="text-base sm:text-lg font-medium text-preply-ink/85 leading-relaxed max-w-xl" data-i18n="heroSubtitle">
-              由波士頓大學資訊工程學系、前全端開發主管 Charlie Chung 親授。中英雙語指導 SAT 數學、AP 微積分／統計、Python／Java 與美國大學申請。
+              由波士頓大學資訊工程學系、前美商全端開發主管 Charlie Chung 親授。主打基礎英文口說與商務／外商模擬面試，亦提供程式設計、SAT/AP 數理與美國大學申請輔導。
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
@@ -177,15 +177,6 @@
                   <div class="text-[10px] font-semibold text-preply-muted" data-i18n="heroChipCert">Java OCA/OCP</div>
                 </div>
               </a>
-
-              <!-- Floating Bottom-Left Lowest Starting Price Badge -->
-              <div class="absolute -bottom-5 -left-2 sm:-left-6 bg-white border-2 border-preply-ink rounded-xl px-3.5 py-2.5 float-badge">
-                <div class="text-[10px] font-bold text-preply-muted uppercase tracking-wide" data-i18n="heroChipPriceLabel">單堂起價 · 免費諮詢</div>
-                <div class="flex items-baseline gap-1 mt-0.5">
-                  <span class="text-xl font-black text-preply-ink" id="hero-price-from">NT$1,400</span>
-                  <span class="text-[11px] font-bold text-preply-muted" data-i18n="heroChipPriceUnit">/hr 起</span>
-                </div>
-              </div>
 
               <!-- Floating Bottom-Right Mini Tag -->
               <div class="absolute -bottom-5 right-2 sm:-right-3 bg-preply-ink text-white rounded-xl px-3 py-2 float-badge text-right">
@@ -231,6 +222,26 @@
         </div>
 
         <div class="grid sm:grid-cols-2 gap-4">
+          <!-- Featured: Basic English & Business Interview Card -->
+          <button type="button" data-select-service="biz"
+                  class="select-svc-btn preply-card bg-white rounded-xl p-5 sm:p-6 flex items-center justify-between gap-4 text-left w-full sm:col-span-2 border-2 border-preply-ink">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-preply-pinkLight border border-preply-pink flex items-center justify-center shrink-0">
+                <i data-lucide="briefcase" class="w-6 h-6 text-preply-ink"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-lg sm:text-xl font-extrabold text-preply-ink" data-i18n="svcBizTitle">基礎英文與商務面試輔導</span>
+                  <span class="text-[10px] font-black uppercase bg-preply-pink text-preply-ink px-2.5 py-0.5 rounded-full" data-i18n="featuredBadge">主力課程</span>
+                </div>
+                <div class="text-sm text-preply-muted mt-0.5">
+                  <span data-i18n="svcBizShort">基礎會話 · 職場英文 · 英文履歷與模擬面試</span>
+                </div>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-5 h-5 text-preply-ink shrink-0"></i>
+          </button>
+
           <!-- CS Card -->
           <button type="button" data-select-service="cs"
                   class="select-svc-btn preply-card bg-white rounded-xl p-5 sm:p-6 flex items-center justify-between gap-4 text-left w-full">
@@ -252,7 +263,7 @@
           <button type="button" data-select-service="math"
                   class="select-svc-btn preply-card bg-white rounded-xl p-5 sm:p-6 flex items-center justify-between gap-4 text-left w-full">
             <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-xl bg-preply-pinkLight border border-preply-pink flex items-center justify-center shrink-0">
+              <div class="w-12 h-12 rounded-xl bg-preply-surface border border-preply-border flex items-center justify-center shrink-0">
                 <i data-lucide="sigma" class="w-6 h-6 text-preply-ink"></i>
               </div>
               <div>
@@ -301,6 +312,7 @@
             </div>
             <i data-lucide="chevron-right" class="w-5 h-5 text-preply-ink shrink-0"></i>
           </button>
+
         </div>
 
         <!-- Inline Estimator Bar (Preply Clean Box) -->
@@ -316,8 +328,9 @@
                 <div>
                   <label for="est-service" class="block text-xs font-bold uppercase tracking-wider text-preply-muted mb-1.5" data-i18n="estSubjectLabel">選擇課程</label>
                   <select id="est-service" class="w-full rounded-xl border border-preply-border bg-white px-3 py-2.5 text-sm font-semibold text-preply-ink focus:outline-none focus:border-preply-ink">
+                    <option value="biz" selected data-i18n="svcBizTitle">基礎英文與商務面試輔導</option>
                     <option value="cs" data-i18n="svcCsTitle">電腦科學與程式設計</option>
-                    <option value="math" selected data-i18n="svcMathTitle">SAT 數學與 AP 微積分</option>
+                    <option value="math" data-i18n="svcMathTitle">SAT 數學與 AP 微積分</option>
                     <option value="app" data-i18n="svcAppTitle">美國大學申請顧問輔導</option>
                   </select>
                 </div>
@@ -350,9 +363,9 @@
             <div class="lg:col-span-5 bg-white rounded-2xl border-2 border-preply-ink p-5 sm:p-6 space-y-4">
               <div class="flex items-baseline justify-between gap-3">
                 <span class="text-sm font-bold text-preply-muted" data-i18n="estTotalLabel">預估起價總額</span>
-                <span class="text-3xl font-black text-preply-ink" id="est-total">NT$1,600</span>
+                <span class="text-3xl font-black text-preply-ink" id="est-total">NT$1,400</span>
               </div>
-              <div class="text-xs font-medium text-preply-muted" id="est-breakdown">1 小時 × NT$1,600/小時 起價 · 到家上課</div>
+              <div class="text-xs font-medium text-preply-muted" id="est-breakdown">1 小時 × NT$1,400/小時 起價 · 到家上課</div>
               <p class="text-[11px] text-preply-muted" data-i18n="estDisclaimer">實際費用依年級、考試時程與教材調整，歡迎透過 LINE 確認。</p>
               <div class="flex flex-col sm:flex-row gap-2.5">
                 <button type="button" id="copy-est-btn"
@@ -832,8 +845,8 @@
 
   <script>
     const RATES = {
-      TWD: { symbol: 'NT$', cs: 1400, math: 1600, app: 2500 },
-      USD: { symbol: 'US$', cs: 60, math: 75, app: 85 }
+      TWD: { symbol: 'NT$', cs: 1400, math: 1600, app: 2500, biz: 1400 },
+      USD: { symbol: 'US$', cs: 60, math: 75, app: 85, biz: 60 }
     };
 
     const TRANSLATIONS = {
@@ -844,9 +857,9 @@
         navTestimonials: 'Reviews',
         navContact: 'Book',
         navBook: 'Book on LINE',
-        heroPill: 'Progress takes two',
-        heroTitle: 'Learn with a tutor who turns lessons into real progress.',
-        heroSubtitle: 'In-home & online 1-on-1 bilingual tutoring by Charlie Chung — Boston University B.S. in Computer Engineering & former Lead Fullstack Engineer.',
+        heroPill: 'Basic English × Business Interviews',
+        heroTitle: 'Build confident English and ace your business interviews.',
+        heroSubtitle: '1-on-1 in-home & online coaching by Charlie Chung — BU B.S. in Computer Engineering & former Lead Fullstack Engineer. Focused on basic English speaking and real-world business interviews, plus CS, SAT/AP Math & College Admissions.',
         heroCtaPrimary: 'Book free 15-min intro',
         heroCtaSecondary: 'View rates',
         heroChipCert: 'Java OCA/OCP',
@@ -869,6 +882,9 @@
         svcAppShort: 'Strategy · Essays · Ivy League prep',
         svcSchoolTitle: 'Middle & High School Math',
         svcSchoolShort: 'Geometry · Algebra 3 · +1–2 grades',
+        svcBizTitle: 'Basic English & Business Interviews',
+        svcBizShort: 'Everyday English · Workplace · Mock Interviews',
+        featuredBadge: 'Main Focus',
         perHour: '/hr+',
         estTitle: 'Quick session estimator',
         estSub: 'Preview starting costs and copy a ready-to-send inquiry for LINE.',
@@ -965,9 +981,9 @@
         navTestimonials: '評價',
         navContact: '預約諮詢',
         navBook: 'LINE 預約',
-        heroPill: '進步，從好的 1 對 1 開始',
-        heroTitle: '把每一堂課，變成看得見的成績與實力進步。',
-        heroSubtitle: '由波士頓大學資訊工程學系、前全端開發主管 Charlie Chung 親授。提供到家上課與線上 1 對 1，中英雙語指導 SAT 數學、AP 微積分／統計、Python／Java 與美國大學申請。',
+        heroPill: '基礎英文 × 商務面試實戰',
+        heroTitle: '練好基礎英文與商務面試，自信拿下理想職位。',
+        heroSubtitle: '由波士頓大學資訊工程學系、前美商全端開發主管 Charlie Chung 親授。主打基礎英文口說與商務／外商模擬面試，亦提供程式設計、SAT/AP 數理與美國大學申請輔導。',
         heroCtaPrimary: '預約免費 15 分鐘諮詢',
         heroCtaSecondary: '查看起價',
         heroChipCert: 'Java 原廠認證',
@@ -990,6 +1006,9 @@
         svcAppShort: '選校策略 · 文書 · 常春藤面試',
         svcSchoolTitle: '國高中數學與段考強化',
         svcSchoolShort: '幾何 · 代數 3 · 成績提升 1–2 等第',
+        svcBizTitle: '基礎英文與商務面試輔導',
+        svcBizShort: '基礎會話 · 職場英文 · 英文履歷與模擬面試',
+        featuredBadge: '主力課程',
         perHour: '/小時 起',
         estTitle: '快速課程試算與預約',
         estSub: '選擇科目與時數，立即預估起價總額並複製訊息至 LINE。',
@@ -1193,7 +1212,7 @@
     let state = {
       lang: 'zh',
       currency: 'TWD',
-      service: 'math',
+      service: 'biz',
       hours: 1,
       format: 'inhome',
       expFilter: 'all'
@@ -1247,9 +1266,6 @@
 
     function renderPricesAndEstimator() {
       const r = RATES[state.currency];
-      const heroFrom = document.getElementById('hero-price-from');
-      if (heroFrom) heroFrom.textContent = formatMoney(r.cs, state.currency);
-
       const unit = r[state.service];
       const total = unit * state.hours;
       document.getElementById('est-total').textContent = formatMoney(total, state.currency);
@@ -1317,6 +1333,7 @@
       const dict = TRANSLATIONS[state.lang];
       if (code === 'cs') return dict.svcCsTitle;
       if (code === 'app') return dict.svcAppTitle;
+      if (code === 'biz') return dict.svcBizTitle;
       return dict.svcMathTitle;
     }
 
